@@ -51,3 +51,7 @@ nbdist/
 
 # Local development task history
 /.team/
+
+# Application runtime data
+/jason/uploadPath/
+/jason/logs/
