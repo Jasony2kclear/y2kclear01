@@ -13,7 +13,7 @@ mvn clean package
 java -jar Jason-admin/target/Jason-admin.jar
 ```
 
-后端默认监听 8080 端口。从仓库根目录启动时，上传文件保存在 `jason/uploadPath`，日志保存在 `jason/logs`。前端需要单独启动。参见[环境手册](doc/Jason环境使用手册.docx)。
+后端默认监听 8080 端口。从仓库根目录启动时，上传文件保存在 `jason/uploadPath`，日志保存在 `jason/logs`。前端需要单独启动。参见[环境手册](doc/Jason环境使用手册.docx)和[研发流程](team/README.md)。
 
 ## 内置功能
 
