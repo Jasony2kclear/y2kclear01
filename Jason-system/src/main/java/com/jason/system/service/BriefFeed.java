@@ -14,19 +14,17 @@ import com.jason.system.domain.TechBrief;
 
 enum BriefFeed
 {
-    NEWS("IT之家", "https://www.ithome.com/rss/", "https://www.ithome.com/"),
-    CASES("BleepingComputer", "https://www.bleepingcomputer.com/feed/", "https://www.bleepingcomputer.com/news/security/"),
-    TIPS("Ubuntu", "https://ubuntu.com/security/notices/rss.xml", "https://ubuntu.com/security/notices/");
+    NEWS("IT之家", "https://www.ithome.com/"),
+    CASES("BleepingComputer", "https://www.bleepingcomputer.com/news/security/"),
+    TIPS("Ubuntu", "https://ubuntu.com/security/notices/");
 
     static final ZoneId ZONE = ZoneId.of("Asia/Shanghai");
     final String source;
-    final URI uri;
     private final String prefix;
 
-    BriefFeed(String source, String url, String prefix)
+    BriefFeed(String source, String prefix)
     {
         this.source = source;
-        this.uri = URI.create(url);
         this.prefix = prefix;
     }
 
