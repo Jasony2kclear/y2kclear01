@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.jason.system.mapper.TechBriefMapper">
+    <insert id="save">
+        insert into tech_brief (link,category,title,source,published_at) values
+        <foreach collection="list" item="b" separator=",">
+            (#{b.link},#{b.category},#{b.title},#{b.source},#{b.publishedAt})
+        </foreach>
+        on duplicate key update title=values(title)
+    </insert>
+    <select id="daily" resultType="com.jason.system.domain.TechBrief">
+        select link,category,title,source,published_at as publishedAt from tech_brief
+        where published_at >= #{day} and published_at &lt; date_add(#{day}, interval 1 day)
+        order by published_at desc, link
+    </select>
+</mapper>
